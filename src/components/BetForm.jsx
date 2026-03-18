@@ -1,6 +1,7 @@
 import React from 'react';
+import VoiceDictation from './VoiceDictation';
 
-const BetForm = ({ data, onChange, onImageUpload, onImagePaste, onImageRemove }) => {
+const BetForm = ({ data, onChange, onImageUpload, onImagePaste, onImageRemove, onDictationParsed }) => {
     const inputClasses = "w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all outline-none bg-gray-50 text-gray-700 text-sm";
     const labelClasses = "block text-xs font-semibold text-gray-500 mb-1.5 uppercase tracking-wide";
 
@@ -28,6 +29,8 @@ const BetForm = ({ data, onChange, onImageUpload, onImagePaste, onImageRemove })
                 <span className="w-1 h-6 bg-emerald-500 rounded-full"></span>
                 Detalles del Pronóstico
             </h2>
+
+            <VoiceDictation onDataParsed={onDictationParsed} />
 
             <div className="space-y-5">
                 <div>
@@ -66,7 +69,7 @@ const BetForm = ({ data, onChange, onImageUpload, onImagePaste, onImageRemove })
                     />
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label className={labelClasses}>Cuota</label>
                         <input
@@ -93,7 +96,7 @@ const BetForm = ({ data, onChange, onImageUpload, onImagePaste, onImageRemove })
                     </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label className={labelClasses}>Imagen Evento</label>
                         {data.eventImage ? (

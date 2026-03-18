@@ -28,6 +28,19 @@ function App() {
         }));
     };
 
+    const handleDictationParsed = (parsedData) => {
+        setBetData(prev => {
+            const newData = { ...prev };
+            if (parsedData.event) newData.event = parsedData.event;
+            if (parsedData.market) newData.market = parsedData.market;
+            if (parsedData.competition) newData.competition = parsedData.competition;
+            if (parsedData.odds) newData.odds = parsedData.odds;
+            if (parsedData.stake) newData.stake = parsedData.stake;
+            if (parsedData.argument) newData.argument = parsedData.argument;
+            return newData;
+        });
+    };
+
     const processImageFile = (name, file) => {
         const reader = new FileReader();
         reader.onloadend = () => {
@@ -66,7 +79,7 @@ function App() {
                 return await toPng(previewRef.current, {
                     quality: 1.0,
                     pixelRatio: 3, // High resolution
-                    backgroundColor: null,
+                    backgroundColor: '#010302', // Fondo oscuro sólido para evitar esquinas blancas
                     style: {
                         transform: 'none',
                         margin: '0'
@@ -135,9 +148,10 @@ function App() {
                                 onImageUpload={handleImageUpload}
                                 onImagePaste={handleImagePaste}
                                 onImageRemove={handleImageRemove}
+                                onDictationParsed={handleDictationParsed}
                             />
 
-                            <div className="mt-8 grid grid-cols-2 gap-4">
+                            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <button
                                     onClick={handleExport}
                                     className="bg-slate-900 hover:bg-slate-800 text-white font-bold py-4 px-6 rounded-xl shadow-xl shadow-slate-200 transition-all flex justify-center items-center gap-3 transform active:scale-[0.98] group"
@@ -165,9 +179,9 @@ function App() {
                             <Share2 className="w-4 h-4" /> Vista Previa
                         </div>
 
-                        {/* Scale container to fit screen but keep 800px render */}
-                        <div className="relative w-full overflow-x-auto lg:overflow-visible flex justify-center pb-12">
-                            <div className="origin-top">
+                        {/* Container wrapper for horizontal scroll without breaking centering on desktop */}
+                        <div className="w-full max-w-full overflow-x-auto pb-12 flex justify-start lg:justify-center px-4 md:px-0">
+                            <div className="min-w-[800px] origin-top">
                                 <BetPreview data={betData} ref={previewRef} />
                             </div>
                         </div>
